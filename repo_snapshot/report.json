@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "total_issues_identified": 7,
+    "beginner_friendly_fixes": 7
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "README.md",
+      "line_numbers": [8, 16],
+      "original": [
+        "Instructions reference a missing \"requirements.txt\" file.",
+        "Usage section refers to a non-existent \"run.py\" script (confusing for beginners)."
+      ],
+      "updated": [
+        "Rewrote installation to reference `requirements.txt` and development install.",
+        "Replaced `run.py` usage with a clear example (`examples/basic_usage.py`) and added test/run instructions."
+      ],
+      "fix_explanation": [
+        "Beginners often follow README verbatim; fixing incorrect commands prevents confusion and failed attempts.",
+        "Pointing to the working example and test commands helps first-time contributors run the code quickly and verify it works."
+      ]
+    },
+    {
+      "id": 2,
+      "file": "CONTRIBUTING.md",
+      "line_numbers": [3, 5],
+      "original": [
+        "Very short; did not explain how to run tests or get started as a contributor."
+      ],
+      "updated": [
+        "Expanded with step-by-step 'how to get started', how to run tests, and welcoming guidance for first-time contributors."
+      ],
+      "fix_explanation": [
+        "A friendly contribution guide lowers the barrier for newcomers and reduces uncertainty about the workflow.",
+        "Including test/run steps ensures contributors can validate changes before submitting a PR."
+      ]
+    },
+    {
+      "id": 3,
+      "file": "src/scorer.py",
+      "line_numbers": [1, 6],
+      "original": [
+        "No docstring or type hints explaining the API.",
+        "Function silently divides by `len(outputs)` which crashes with an unclear error for empty input."
+      ],
+      "updated": [
+        "Added a clear docstring, type hints, and input validation.",
+        "Now raises a friendly `ValueError` for empty input and uses clearer local variable names."
+      ],
+      "fix_explanation": [
+        "Docstrings and type hints help beginners understand how to call the function and what it returns.",
+        "Explicit input validation prevents confusing runtime errors and lets newcomers see a clear error message they can fix."
+      ]
+    },
+    {
+      "id": 4,
+      "file": "examples/basic_usage.py",
+      "line_numbers": [1, 10],
+      "original": [
+        "Example ran on import with no explanation or `__main__` guard — may confuse beginners about how to use it."
+      ],
+      "updated": [
+        "Added `main()` with an explanatory docstring, a `__main__` guard, and a friendly printed example output."
+      ],
+      "fix_explanation": [
+        "A runnable, well-documented example shows newcomers the recommended usage pattern and expected output.",
+        "Using a `__main__` guard makes the script safe to import in tests or other modules."
+      ]
+    },
+    {
+      "id": 5,
+      "file": "tests/test_scorer.py",
+      "line_numbers": [3, 8],
+      "original": [
+        "Only covered a normal case; did not test empty input or error behavior."
+      ],
+      "updated": [
+        "Kept the original test and added a new test that asserts a `ValueError` is raised for empty input."
+      ],
+      "fix_explanation": [
+        "Adding a test for the empty-input case documents expected behavior and gives contributors a safety net."
+      ]
+    },
+    {
+      "id": 6,
+      "file": "requirements.txt (added)",
+      "line_numbers": [8],
+      "original": [
+        "`requirements.txt` was referenced in the README but missing from the repository."
+      ],
+      "updated": [
+        "Added a minimal `requirements.txt` containing `pytest` so installation instructions work out of the box."
+      ],
+      "fix_explanation": [
+        "Including `requirements.txt` ensures the `pip install -r requirements.txt` command in the README succeeds for newcomers."
+      ]
+    },
+    {
+      "id": 7,
+      "file": "tests/conftest.py (added)",
+      "line_numbers": [1],
+      "original": [
+        "Running `pytest` failed because the `src` package was not importable when tests were run from the project folder."
+      ],
+      "updated": [
+        "Added a minimal `tests/conftest.py` that adjusts `sys.path` so `src` is importable during test runs."
+      ],
+      "fix_explanation": [
+        "This small helper ensures `pytest` works out-of-the-box for contributors who run tests from the repository root."
+      ]
+    }
+  ]
+}

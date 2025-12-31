@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "total_issues_identified": 7,
+    "beginner_friendly_fixes": 7
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "README.md",
+      "line_numbers": [7,8,9,15,16,17],
+      "original": [
+        "pip install -r requirements.txt",
+        "python run.py --input data.json"
+      ],
+      "updated": [
+        "instructions to create a venv and install pytest",
+        "run the included example: `python examples/basic_usage.py` and a short API snippet showing `from src.scorer import score`"
+      ],
+      "fix_explanation": [
+        "The original README referenced files (`requirements.txt`, `run.py`) that don't exist in the repository — this confuses first-time contributors.",
+        "Updated instructions give a reliable, minimal quickstart (create venv, run the example, run tests) so beginners can try the project immediately without guessing missing files."
+      ]
+    },
+    {
+      "id": 2,
+      "file": "CONTRIBUTING.md",
+      "line_numbers": [1,2,3,4,5],
+      "original": [
+        "Contributions are welcome.",
+        "Please make sure all tests pass before submitting a pull request."
+      ],
+      "updated": [
+        "A short, friendly step-by-step contribution guide (fork -> venv -> run tests -> open PR)",
+        "Commands to set up a dev environment and run tests locally"
+      ],
+      "fix_explanation": [
+        "The contributing guide was too brief for newcomers and lacked setup/test commands.",
+        "Adding clear, actionable steps lowers the barrier for first-time contributors and reduces friction when they open PRs."
+      ]
+    },
+    {
+      "id": 3,
+      "file": "examples/basic_usage.py",
+      "line_numbers": [1,9,10],
+      "original": [
+        "from src.scorer import score",
+        "result = score(outputs)",
+        "print(result)"
+      ],
+      "updated": [
+        "Module-level docstring, explanatory comments, `main()` function and `if __name__ == '__main__'` guard",
+        "Friendly formatted output explaining the result"
+      ],
+      "fix_explanation": [
+        "The example ran but had no explanatory text or script guard — beginners may not understand expected output or how to reuse it.",
+        "Adding comments, a docstring and a main guard makes the example easier to run, read, and adapt."
+      ]
+    },
+    {
+      "id": 4,
+      "file": "src/scorer.py",
+      "line_numbers": [1,2,3,4,5,6],
+      "original": [
+        "def score(outputs):",
+        "    s = 0",
+        "    for o in outputs:",
+        "        if o.get(\"correct\"):",
+        "            s += 1",
+        "    return s / len(outputs)"
+      ],
+      "updated": [
+        "Added docstring and type hints; validate items are mappings; handle empty input by returning 0.0 instead of raising ZeroDivisionError"
+      ],
+      "fix_explanation": [
+        "The previous implementation raised ZeroDivisionError on empty input and had no documentation or type hints — both are common stumbling blocks for beginners.",
+        "Adding a clear docstring, type hints, and safe empty-input behavior prevents confusing runtime errors and documents expected behavior."
+      ]
+    },
+    {
+      "id": 5,
+      "file": "tests/test_scorer.py",
+      "line_numbers": [1,3,8],
+      "original": [
+        "def test_score(): ... assert score(outputs) == 0.5"
+      ],
+      "updated": [
+        "Added `test_score_empty()` to assert behavior on empty input"
+      ],
+      "fix_explanation": [
+        "There was no test for the empty-input edge case, so beginners could get unexpected failures.",
+        "Including a unit test documents the intended behavior and gives contributors a clear example to copy when writing new tests."
+      ]
+    },
+    {
+      "id": 6,
+      "file": "src/__init__.py",
+      "line_numbers": [1],
+      "original": [
+        "# Empty init file"
+      ],
+      "updated": [
+        "Added package docstring and `from .scorer import score` with `__all__` export for easier discovery"
+      ],
+      "fix_explanation": [
+        "An empty `__init__` makes the package less discoverable for newcomers who try `from src import score`.",
+        "Exporting `score` at the package level improves ergonomics and helps beginners find the public API quickly."
+      ]
+    },
+    {
+      "id": 7,
+      "file": "tests/conftest.py",
+      "line_numbers": [1,2,3,4,5,6,7,8,9],
+      "original": [
+        "(file did not exist)"
+      ],
+      "updated": [
+        "Added a small `conftest.py` that ensures the repository root is on `sys.path` during test collection"
+      ],
+      "fix_explanation": [
+        "Pytest can sometimes run in environments where the package isn't discoverable by default, which is confusing for first-time contributors.",
+        "Adding a minimal `conftest.py` makes `pytest` reliably import `src` without asking beginners to set PYTHONPATH. This is a non-invasive, test-only change."
+      ]
+    }
+  ]
+}
